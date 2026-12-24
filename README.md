@@ -22,7 +22,7 @@ In causal set theory spacetime is a discrete partial order. The d'Alembertian an
 - The exact size for the action, and the range of smearing between σ^(11/7) ≪ ρ and σ^(29/28) ≪ ρ, are open. For the smeared action we do not show that the cusp term is hidden there.
 - "Not detected" is meant for tests that compare the value of the unsmeared action with a threshold. Other functions of the same causal set can see the term; the smeared action does.
 - The region is fixed while the density grows. Regions without a regular joint point are not covered by result 3. Nothing is said about a sum over causal sets.
-- Results 1 to 3 use two statements on the volume of causal intervals from the preprint [causal-set-continuum-limit](https://github.com/arhancanli/quantavane-causal-set-continuum-limit). Result 4 uses two more preprints, and the sign of one constant is computer-assisted. None of these preprints is refereed.
+- Results 1 to 3 use two statements on the volume of causal intervals from the preprint [causal-set-continuum-limit](https://github.com/arhancanli/quantavane-causal-set-continuum-limit). Result 4 uses two more preprints, and the sign of one constant is computer-assisted. None of these preprints is peer reviewed.
 - The simulations in flat space do not confirm that the variance of the unsmeared action grows with the exponent 1/2 of the lower bound. The local exponent falls from 0.99 ± 0.02 to 0.57 ± 0.11 between ρ = 200 and ρ = 6400.
 
 ## What a reader should check
