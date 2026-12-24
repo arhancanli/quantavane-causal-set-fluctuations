@@ -1,0 +1,50 @@
+# Fluctuations of the causal set d'Alembertian and action in regions with caustics
+
+**Arhan Canli** (Quantavane). Preprint, version 1.0, 25 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed, and not checked by anybody outside the project. The proofs are not formalized in a proof assistant.
+
+In causal set theory spacetime is a discrete partial order. The d'Alembertian and the action of Benincasa and Dowker (2010) are random numbers: they change from one random sprinkling of points to the next. This paper asks how far a single sprinkling is from the mean in four-dimensional regions in which light has been focused, and whether the known divergence of the mean at light-cone cusps can be seen on a single sprinkling.
+
+## Known before
+- **The operator in flat space.** The size of the fluctuations is due to R. Sorkin ([gr-qc/0703099](https://arxiv.org/abs/gr-qc/0703099)). The leading coefficient: Z. He (10 December 2026, DOI 10.5281/zenodo.25030467, since removed from Zenodo; we know only the description) and S. Agnese ([zenodo.25461919](https://doi.org/10.5281/zenodo.25461919), 20 December 2026). Earlier parts: S. Kaneko, A. M. Khedayr. A decomposition of such variances: Moradi, Yazdi and Zilhão ([arXiv:2407.03395](https://arxiv.org/abs/2407.03395)).
+- **The action.** S. Yan ([zenodo.25523945](https://doi.org/10.5281/zenodo.25523945), 22 December 2026) has the lower bound of our Theorem 2 for flat causal intervals, two cosmological light cones and small normal causal intervals, the logarithm in flat space, and a normal approximation from which our Theorem 3 follows for flat causal intervals. For flat causal intervals the bound, with the logarithm, is also contained in a record of Z. He (10 December 2026, DOI 10.5281/zenodo.25034521, since removed from Zenodo; we know only the description).
+- **The divergence of the mean** with the exponent 3/14: the public repository [q5m-ai/causal-sets](https://github.com/q5m-ai/causal-sets), [pull request 164](https://github.com/q5m-ai/causal-sets/pull/164) (October 2026), for one explicit slab. General causal intervals: [causal-set-action-at-cusps](https://github.com/arhancanli/quantavane-causal-set-action-at-cusps). The operator: [causal-set-stability-at-cusps](https://github.com/arhancanli/quantavane-causal-set-stability-at-cusps).
+
+## Results
+ρ is the density of the sprinkling, σ ≤ ρ the density that belongs to the smearing length (σ = ρ: no smearing). Dimension four, kernels with finitely many layers, any compact causally convex region of a globally hyperbolic spacetime.
+
+1. **Operator.** The variance at a point has the exact order σ^(5/2)/ρ, through all caustics, as in flat space, if the field does not vanish on the past light cone of the point.
+2. **Action.** The variance lies between multiples of σ^(5/2)/ρ² and σ²/ρ. The two bounds do not agree.
+3. **One sprinkling without smearing.** If the joint of the region has a regular point, the action does not concentrate on the scale ρ^(1/4) around any number.
+4. **At cusps.** The mean of the action moves only by ρ^(3/14). So for ρ → ∞ no comparison of the unsmeared action of one sprinkling with a threshold detects the divergence of the mean. After smearing with σ^(11/7) ≪ ρ it is visible. For the operator the condition σ^(29/14) ≪ ρ is necessary and sufficient, for convergence in mean square and in probability.
+
+## What it does not say
+- The law of the fluctuations in regions with caustics is not determined, and nothing is said about the sign of the action of a single sprinkling.
+- The exact size for the action, and the range of smearing between σ^(11/7) ≪ ρ and σ^(29/28) ≪ ρ, are open. For the smeared action we do not show that the cusp term is hidden there.
+- "Not detected" is meant for tests that compare the value of the unsmeared action with a threshold. Other functions of the same causal set can see the term; the smeared action does.
+- The region is fixed while the density grows. Regions without a regular joint point are not covered by result 3. Nothing is said about a sum over causal sets.
+- Results 1 to 3 use two statements on the volume of causal intervals from the preprint [causal-set-continuum-limit](https://github.com/arhancanli/quantavane-causal-set-continuum-limit). Result 4 uses two more preprints, and the sign of one constant is computer-assisted. None of these preprints is refereed.
+- The simulations in flat space do not confirm that the variance of the unsmeared action grows with the exponent 1/2 of the lower bound. The local exponent falls from 0.99 ± 0.02 to 0.57 ± 0.11 between ρ = 200 and ρ = 6400.
+
+## What a reader should check
+Section 2, Lemma 1 (iii) and (iv): the geometry near one point that replaces all normal forms at caustics. Section 5 (fourth moments) can be read alone after Lemma 1. In Section 6: Lemmas 4 to 6, and step (i) of "Many pairs of balls".
+
+## Programs
+Python 3.12: `pip install numpy==2.5.4`. Each test ends with a line that begins with `RESULT` and returns the exit code 1 if it fails. No theorem depends on these programs.
+
+| Program | What it does | Control, must give the opposite answer |
+|---|---|---|
+| `exact.py` | exponents, units, flat identities, in rational arithmetic | `exact.py wrong`: changed exponents and one wrong sign |
+| `scatter.py` | simulation in flat space, tested against exact means; `run SEED RHO SAMPLES` gives the table of the paper | `scatter.py control`: layer coefficient −6 instead of −8 |
+| `mc.py` | second simulation with another way to count, also behind a thin lens; `check` tests the lens code with the lens off | `mc.py control`: the same test with the lens on |
+
+The numbers of the paper (some minutes each): `scatter.py run 11 200 20000 800 6000`, `scatter.py run 12 3200 2000`, `scatter.py run 13 6400 300`; `mc.py flat 800 1500 31`, `mc.py flat 3200 150 34`, `mc.py lens 200 600 32`, `mc.py lens 800 150 33`.
+
+`run_and_check.sh` runs a program and requires the expected RESULT line in its output. The workflow `Checks` runs the short tests, the workflow `Paper` compiles the text.
+
+## Use of AI
+Artificial intelligence was used for assistance: in finding and writing the proofs, in the programs, in the literature search, in the internal checks and in the text. The author takes responsibility for the content.
+
+## Licence
+Copyright (c) 2026 Arhan Canli (Quantavane). Text: CC BY 4.0 (`LICENSE`). Programs: MIT (`LICENSE-CODE`).
+
+If you know earlier work, please open an issue and it will be credited.

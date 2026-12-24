@@ -1,0 +1,367 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}{Corollary}\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\,d}\newcommand{\eps}{\varepsilon}\newcommand{\la}{\lambda}\newcommand{\La}{\Lambda}
+\newcommand{\vol}{\operatorname{vol}}\newcommand{\supp}{\operatorname{supp}}\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathsf E}\newcommand{\Pro}{\mathsf P}\newcommand{\D}{\mathsf D}\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}\newcommand{\Bop}{\mathsf B}\newcommand{\Act}{\mathsf A}\newcommand{\hh}[1]{\hat{#1}}
+\emergencystretch=2em
+\title{Fluctuations of the causal set d'Alembertian and action\\in regions with caustics}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The d'Alembertian and the action of a causal set that is sprinkled into a spacetime are random variables. In four-dimensional flat space it is known how strongly they vary from one sprinkling to the next (Sorkin; He; Agnese; Yan). We study compact regions of globally hyperbolic spacetimes in which light may have been focused. For kernels with finitely many layers, sprinkling density $\rho$ and smearing density $\sigma\le\rho$, the variance of the d'Alembertian at a point has the exact order $\sigma^{5/2}/\rho$ through all caustics, as in flat space, if the field does not vanish on the past light cone. The variance of the action lies between multiples of $\sigma^{5/2}/\rho^2$ and $\sigma^2/\rho$. Without smearing, if the joint of the region has a regular point, the action of one sprinkling does not concentrate on the scale $\rho^{1/4}$ around any number; for flat causal intervals this follows from a normal approximation of Yan. The mean action diverges at light-cone cusps only like $\rho^{3/14}$. So for $\rho\to\infty$ no comparison of the unsmeared action of a single sprinkling with a threshold detects this divergence. After sufficient smearing it is visible; for the d'Alembertian we give the exact condition. The two bounds for the action do not agree, the law of the fluctuations in regions with caustics is not determined, and our simulations in flat space do not decide between them. The proofs are by hand and not peer reviewed.
+\end{abstract}
+
+\section{The question, what was known, and the results}\label{intro}
+In causal set theory \cite{BLMS} spacetime is replaced by a locally finite partial order. A causal set that looks like a spacetime $(N,g)$ is made by sprinkling: its points form a Poisson process $\eta$ of density $\rho$, ordered by the causal order. Benincasa and Dowker \cite{BD}, following Sorkin \cite{So}, gave causal sets a d'Alembertian and an action. In regions where light has been focused their means over sprinklings can diverge like $\rho^{3/14}$ \cite{K,C1,C3,C4}. We ask how far one sprinkling is from the mean, and whether the divergence can be seen on it.
+
+\subsection*{Setting}
+$(N,g)$ is smooth, time-oriented, globally hyperbolic and of dimension four, with signature $(-+++)$. $K\subset N$ is compact and causally convex. No condition on conjugate points is imposed. $I(y,x)=J^+(y)\cap J^-(x)$ has the volume $V(y,x)$, and $n(y,x)$ is the number of points of $\eta$ strictly between $y$ and $x$. A kernel with finitely many layers is
+\[f(s)=e^{-s}\sum_{j=0}^mb_j\frac{s^j}{j!},\qquad b_m\ne0,\qquad\text{together with }c_0\in\R,\ c_1\ne0 .\]
+Four layers have $b=(1,-9,16,-8)$ and $c_1=-c_0=\frac4{\sqrt6}$ \cite{BD}; for more layers see \cite{ASS}. Let $1\le\sigma\le\rho$ and $\eps=\sigma/\rho$, and let
+\[F_\eps(n)=\sum_jb_j\binom nj\eps^j(1-\eps)^{n-j}.\]
+Sorkin's smeared operator \cite{So,BD} with the nonlocality length $\ell_k=\sigma^{-1/4}$, and the smeared action, are
+\begin{align}
+\Bop\phi(x)&=\sigma^{1/2}\Bigl[c_0\phi(x)+c_1\eps\sum_{y\in\eta,\,y<x}\phi(y)F_\eps(n(y,x))\Bigr],\label{B}\\
+\Act&=-\Bigl[c_0\frac{\sigma^{1/2}}\rho\,\#\eta+c_1\frac{\sigma^{3/2}}{\rho^2}\sum_{y<x\text{ in }\eta}F_\eps(n(y,x))\Bigr].\label{A}
+\end{align}
+Here $\phi$ is smooth with compact support, $\eta$ is the process on $K$, and for \eqref{B} we assume that $K$ contains $x$ and $J^-(x)\cap J^+(\supp\phi\cap J^-(x))$. For $\eps=1$ there is no smearing: $F_1(n)=b_n$ for $n\le m$ and $F_1(n)=0$ for $n>m$, and $\Act$ is $\ell_p^2/\hbar$ times the action of \cite{BD}, with $\ell_p^2=8\pi G\hbar$. If $\nu$ is a Poisson variable with mean $\mu$, then $\E F_\eps(\nu)=f(\eps\mu)$. So the means of \eqref{B} and \eqref{A} depend on $\sigma$ and not on $\rho$. They are the functions $B^f_\sigma\phi(x)$ and $\mathcal A_\sigma(K)$ of \cite{C3,C4}.
+
+\subsection*{What was known}
+\emph{The operator in flat space.} Sorkin \cite[section ``How big is $\la_0$?'']{So} states, with ``a very crude estimate that I will not reproduce here'', when the fluctuations of the smeared operator are small. For a field and a region of one size $L$ his condition is $\ell_k\gg(\ell^2L^3)^{1/5}$ with $\ell=\rho^{-1/4}$, that is $\sigma^{5/2}\ll\rho$. So the order $\sigma^{5/2}/\rho$ of the variance in flat space is due to him. Moradi, Yazdi and Zilh\~ao \cite{MYZ} decompose the variances of such quantities, in any spacetime, into contributions of pairs of intervals; they give no asymptotic order in dimension four. Kaneko \cite{Ka} saw the growth in simulations, and Khedayr \cite{Kh} calculated a part of the leading term (both as quoted in \cite{Ag}). According to its description, a record of He \cite{He1} of 10 December 2026, since removed from Zenodo, has the exact leading coefficient in a flat causal interval for a general field, uniformly in $\eps$; it says that curved extensions and the question of convergence in probability are not treated. Agnese \cite{Ag} (20 December 2026) calculates this coefficient for a constant field at the upper end of a flat causal interval: for four layers and $\eps=1$ the variance of $\sum_yb_{n(y,x)}$ divided by the square root of the mean number of points tends to $970.017$. Agnese also treats all $\eps$ and shows that the limit is approached slowly, with a relative correction of order $\log\rho/\sqrt\rho$.
+
+\emph{The action in flat space, and in some curved regions.} According to its description, the record \cite{He2} (10 December 2026, since removed from Zenodo) shows for flat causal intervals that the variance of $\Act$ is a multiple of $\eps\int h^2+\eps^2\sigma^{1/2}\log\sigma\,(D+o(1))$ with $D>0$; the first term, with the mean effect $h$ of one added point, is left as an integral. Yan \cite{Ya} (22 December 2026) has for four layers, in our notation:
+\begin{itemize}\itemsep0pt
+\item $\Var\Act\ge c\,\sigma^{5/2}/\rho^2$ in flat causal intervals at all densities (Theorem 3.1), in the past cone of a flat $\La$CDM universe and in a de Sitter cone cut at redshift 10 at large density (Theorems 5.3 and 5.4), and in sufficiently small normal causal intervals of every four-dimensional globally hyperbolic spacetime (Theorem 5.8). Remark 5.10 there says that no statement is made for a region that contains such a small interval;
+\item for flat causal intervals the logarithm, with its constant $0.5309$, in the part of the second-order term that comes from spacelike pairs of points (Theorem 4.3);
+\item a normal approximation of $\Act$ for the $\La$CDM cone and the flat causal interval, for one very large number of points and a range of $\eps$ (Theorem 5.11). For a fixed region the Kolmogorov distance to the normal law is $O(\sigma^{-1/8}(\log\sigma)^{1/2})$ uniformly in $0<\eps\le1$ (end of Section 5).
+\end{itemize}
+In these regions no light cone has a caustic. For the action in dimension two see \cite{An,He3}.
+
+\emph{The means at cusps.} That the mean action diverges like $-\rho^{3/14}$ because of null conjugate points was found in the public repository \cite{K} (pull request 164, October 2026) for one explicit slab. For the operator see \cite{C1,C3}, for causal intervals in general spacetimes \cite{C4}.
+
+\subsection*{Results}
+Constants $c,C>0$ do not depend on $\rho$ and $\sigma$. They depend on $K$ and $f$, and where $\phi$ or $x$ occur, as stated.
+\begin{theorem}[the operator; in flat space the order is due to Sorkin \cite{So}, the constant to \cite{He1,Ag}]\label{T1}
+(a) There is $C=C(K,f)$ with $\Var\Bop\phi(x)\le C\max|\phi|^2\,\sigma^{5/2}/\rho$ and
+\[\E\bigl(\Bop\phi(x)-\E\Bop\phi(x)\bigr)^4\le C\max|\phi|^4\bigl(\sigma^{5/2}/\rho\bigr)^2\qquad(1\le\sigma\le\rho).\]
+(b) If $\phi$ does not vanish identically on $\partial J^-(x)\setminus\{x\}$, there are $c,\sigma_0>0$, depending on $K,f,\phi,x$, with $\Var\Bop\phi(x)\ge c\,\sigma^{5/2}/\rho$ for $\sigma_0\le\sigma\le\rho$.
+\end{theorem}
+\begin{theorem}[the action; for four layers the lower bound is due to Yan \cite{Ya} in the regions listed above, and it is contained in the description of \cite{He2} for flat causal intervals]\label{T2}
+We have $\Var\Act\le C\sigma^2/\rho$ for $1\le\sigma\le\rho$. If $K$ has an interior point, there is $\sigma_0$ with $\Var\Act\ge c\,\sigma^{5/2}/\rho^2$ for $\sigma_0\le\sigma\le\rho$. In particular $c\rho^{1/2}\le\Var\Act\le C\rho$ without smearing.
+\end{theorem}
+The proof of the lower bound rests on the same idea as Yan's: the second term of the Fock space formula, restricted to pairs of points with a bounded number of points between them. For four layers in flat space the lower bound is not the true order, because of the logarithm of \cite{He2,Ya}.
+
+For the next theorem let $P$ be a point $p$ or a smooth spacelike Cauchy hypersurface, $Q$ a point $q$ or a smooth spacelike Cauchy hypersurface, and let $K=J^+(P)\cap J^-(Q)$ be compact, with $p\in I^-(Q)$ if $P=p$ and $q\in I^+(P)$ if $Q=q$. The joint is $\Sigma=\partial J^+(P)\cap\partial J^-(Q)$. We call $o\in\Sigma$ \emph{regular} if $\partial J^+(P)$ and $\partial J^-(Q)$ are smooth and transversal near $o$, if there is only one null geodesic from $p$ to $o$ (when $P=p$) and only one from $o$ to $q$ (when $Q=q$), and if these have no conjugate points, the ends included.
+\begin{theorem}[one sprinkling; for flat causal intervals and four layers this follows from Yan \cite{Ya}, Theorem 3.1 and the estimate at the end of Section 5]\label{T3}
+Let $\eps=1$ and let the joint $\Sigma$ of $K$ have a regular point. Then for every function $\delta(\rho)\to0$
+\[\sup_{a\in\R}\Pro\bigl(|\Act-a|\le\delta(\rho)\,\rho^{1/4}\bigr)\longrightarrow0\qquad(\rho\to\infty).\]
+\end{theorem}
+\begin{corollary}[thresholds]\label{hid}
+In the situation of Theorem~\ref{T3} let $h(\rho)=o(\rho^{1/4})$. Then $\sup_t|\Pro(\Act\le t)-\Pro(\Act+h(\rho)\le t)|\to0$.
+\end{corollary}
+\begin{proof}
+For $h\ge0$ the difference is $\Pro(t-h<\Act\le t)\le\sup_a\Pro(|\Act-a|\le h)$. For $h<0$ exchange the roles.
+\end{proof}
+
+\emph{At cusps.} Let $M(z)=\int_0^\infty s^{z-1}f(s)\dd s$, let $J_0$ be the universal constant of \cite[Section 5]{C1}, and $C_f=\frac{J_0}7c_1M(\frac97)$. By \cite{C1} $J_0>0$; this sign is computer-assisted. For four layers $C_f=0.032$ in floating point. The kernel is now \emph{admissible} \cite[Definition 1]{C3}, which means that the mean of $\Bop\phi$ tends to $\Box\phi$ in Minkowski space. Suppose that all points of $\partial J^-(x)\cap\supp\phi$ other than $x$ are regular or simple cusps in the sense of \cite[Section 1]{C3}, and let $l_x=\int_{C_x}\phi\dd\mu_x$ be the integral over the curve $C_x$ of cusps in \cite[Theorem 2]{C3}. For the action let $K$ be in general position \cite[Section 2]{C4}; this holds for almost all $(p,q)$ near the ends of a null geodesic that ends in a simple cusp and is the only causal curve between its ends \cite[Theorem 1]{C4}. Let $\kappa(K)\ge0$ be the integral of $\mu_x(C_x\cap K)$ over $x\in K$. The means are \cite{C3,C4}
+\begin{equation}\label{means}
+\begin{aligned}
+\E\Bop\phi(x)&=C_f\,l_x\,\sigma^{3/14}+(\Box-\tfrac12R)\phi(x)+o(1),\\
+\E\Act&=-C_f\,\kappa(K)\,\sigma^{3/14}+\int_K\tfrac R2\dd\vol+\int_\Sigma\coth\theta\dd A+o(1)\qquad(\sigma\to\infty).
+\end{aligned}
+\end{equation}
+Here $\theta$ is the Lorentzian angle of the two boundaries, and $\coth\theta=1$ if one of them is a light cone.
+\begin{theorem}\label{T4}
+Let $\rho\to\infty$, $\sigma=\sigma(\rho)\to\infty$, $\sigma\le\rho$.
+\begin{itemize}\itemsep1pt
+\item[(a)] Let $C_fl_x\ne0$. Then $\sigma^{-3/14}\Bop\phi(x)\to C_fl_x$ if and only if $\sigma^{29/14}/\rho\to0$. Let $C_fl_x=0$ and $\phi\not\equiv0$ on $\partial J^-(x)\setminus\{x\}$. Then $\Bop\phi(x)\to(\Box-\frac12R)\phi(x)$ if and only if $\sigma^{5/2}/\rho\to0$. Both statements hold for convergence in mean square and for convergence in probability.
+\item[(b)] Let $C_f\kappa(K)\ne0$. Then $\sigma^{-3/14}\Act\to-C_f\kappa(K)$ in mean square if $\sigma^{11/7}/\rho\to0$, and not in mean square if $\sigma^{29/28}/\rho$ does not tend to $0$. If $C_f\kappa(K)=0$ and $\sigma^2/\rho\to0$, then $\Act\to\int_K\frac R2\dd\vol+\int_\Sigma\coth\theta\dd A$ in mean square.
+\item[(c)] Let $\sigma=\rho$ (no smearing) and let the joint be non-empty. Then Theorem~\ref{T3} and Corollary~\ref{hid} apply. In particular, for $h=C_f\kappa(K)\rho^{3/14}$, the distribution functions of the action with and without its cusp term approach each other uniformly, and for no numbers $a(\rho)$ is the family $\rho^{-3/14}(\Act-a(\rho))$ tight. For the causal intervals of \cite[Theorem 1]{C4} the joint is non-empty if $p$ and $q$ are close enough to the ends of the geodesic.
+\end{itemize}
+\end{theorem}
+Part (a) replaces the sufficient condition $\sigma^5/\rho\to0$ of \cite[Theorem 6]{C3}. In lengths, with $\ell=\rho^{-1/4}$, $\ell_k=\sigma^{-1/4}$ and the size $L$ of the region, the conditions are
+\[\begin{array}{ll}
+\text{operator, }C_fl_x=0\ \text{(exact)}:&\ell_k\gg\ell^{2/5}L^{3/5},\\
+\text{operator at cusps (exact)}:&\ell_k\gg\ell^{14/29}L^{15/29},\\
+\text{action at cusps (sufficient)}:&\ell_k\gg\ell^{7/11}L^{4/11}.
+\end{array}\]
+The first line is Sorkin's condition. One can also average over $n(\rho)$ independent sprinklings without smearing: by Theorem~\ref{T2} the average of $\rho^{-3/14}\Act$ tends to $-C_f\kappa(K)$ in mean square if $n/\rho^{4/7}\to\infty$, and not if $n\le C\rho^{1/14}$.
+
+\medskip
+\noindent\fbox{\parbox{0.97\textwidth}{\textbf{What it means.} Take a fixed region whose joint has a regular point, and let the density grow. The unsmeared action of a single sprinkling then differs from any number fixed in advance by more than any amount that grows more slowly than $\rho^{1/4}$, with a probability that tends to one. This is so in a flat causal interval, where there are no cusps and the mean tends to an area, and also in a causal interval of the flat cylinder $\R\times S^1\times\R^2$ of any fixed length, where light cones cross themselves if it is long enough: the joint there encloses a bounded region of space, so it is not contained in the two planes where the cones cross, and its other points are regular. Where cusps make the mean decrease like $-\rho^{3/14}$, this decrease is smaller than the scatter, by a factor of at least about $\rho^{1/28}$, which grows very slowly. It becomes visible after enough smearing, or in the average over enough sprinklings.}}
+
+\subsection*{Not shown}
+\begin{itemize}\itemsep0pt
+\item \emph{The law of the fluctuations} in regions with caustics. We do not prove that it is normal, and we say nothing about the sign of the action of a single sprinkling.
+\item \emph{The exact order of the variance of the action.} There is a gap between the two bounds of Theorem~\ref{T2}, and therefore between the two conditions in Theorem~\ref{T4}(b). For the smeared action, $\eps<1$, we show only that convergence in mean square fails, not that the cusp term is hidden.
+\item \emph{Other observables.} Corollary~\ref{hid} concerns tests that compare the value of the unsmeared action of one sprinkling with a threshold, or ask in which of a fixed number of intervals it lies. Other functions of the same causal set are not covered. The smeared action with $\sigma^{11/7}\ll\rho$ is such a function, and it does see the cusp term.
+\item \emph{Regions without a regular joint point}, for example slabs between two disjoint Cauchy hypersurfaces, and causal intervals in a closed static universe that last so long that the joint is empty. For them we have only Theorem~\ref{T2}.
+\item \emph{Uniformity.} The region is fixed while $\rho\to\infty$. The constants depend on it. Other dimensions and infinitely many layers are not treated.
+\item \emph{Dynamics.} Nothing is said about a sum over causal sets.
+\item The proofs are by hand, not peer reviewed and not formalized. Theorem~\ref{T4} uses \cite{C3,C4}, which are not peer reviewed either, and $J_0\ne0$ is computer-assisted \cite{C1}. Theorems~\ref{T1} to \ref{T3} use neither of the two, but they use two statements on the volume of causal intervals, \cite[Theorem 3 and Lemma 7]{C2}, which are not peer reviewed either. They do not use that the kernel is admissible.
+\end{itemize}
+
+\subsection*{Why caustics do not matter for the scatter}
+A causal interval of volume $1/\sigma$ and length about $1$ has the thickness $\sigma^{-1/2}$. The operator at $x$ is a sum over the $\rho\sigma^{-1/2}$ points close to the light cone, each with the weight $\sigma^{3/2}/\rho$. This gives the variance $\sigma^{5/2}/\rho$. The action is a sum over $\rho^2\sigma^{-1/2}$ pairs with the weight $\sigma^{3/2}/\rho^2$, which gives at least $\sigma^{5/2}/\rho^2$. The layers make the leading terms of the means cancel, at a cusp incompletely. In the variance squares are added, and nothing cancels. Focusing cannot make the scatter smaller, since the lower bounds are local. For the operator it cannot make it larger either, since $V(y,x)$ is at least the volume of the part of the interval near any point between $y$ and $x$; this is the only geometry that the upper bounds need. For the action the same estimate gives only the upper bound $\sigma^2/\rho$, so a larger order at caustics is not excluded.
+
+\section{Geometry near one point}\label{geo}
+At every $z\in K$ choose an orthonormal frame with a future timelike first vector, from a compact set of frames. We write vectors as $a(1,k)$ with $a>0$, $k\in\R^3$, $|k|\le1$, and put $e=1-|k|^2$ and $\hh a=\min(a,r_0)$ with a small fixed $r_0$.
+
+\emph{Longest geodesics.} There is $L_0$ such that every causal geodesic $t\mapsto\exp_z(\pm ta(1,k))$, $0\le t\le1$, that stays in $K$ has $a\le L_0$; otherwise a limit of such geodesics would be an inextendible causal curve in $K$, which global hyperbolicity excludes. If $y\ll z$ are in $K$, a longest causal curve from $y$ to $z$ is a geodesic in $K$, so $y=\exp_z(-a(1,k))$ with $|k|<1$. The set $J^-(z)\setminus I^-(z)$ has measure zero. The area formula gives for $h\ge0$
+\begin{equation}\label{area}
+\int_{y\le z,\,y\in K}h\dd\vol(y)\le C\iint a^3\,h\bigl(\exp_z(-a(1,k))\bigr)\dd a\dd k
+\end{equation}
+where only $(a,k)$ from longest geodesics in $K$ are used. The same holds to the future. Caustics do not matter here, because $\le$ is all we need.
+
+\emph{Short distances.} In a small convex ball let $s_g(z_1,z_2)$ be the signed squared geodesic distance, positive for spacelike pairs. Then
+\begin{equation}\label{sg}
+\bigl|s_g(\exp_zX_1,\exp_zX_2)-\ip{X_1-X_2}{X_1-X_2}\bigr|\le C\,|X_1\wedge X_2|^2 .
+\end{equation}
+The difference is smooth, it is of second order at $X_2=0$, and by the Gauss lemma it vanishes together with its first derivatives where $X_1$ and $X_2$ are parallel; writing $X_2=tE$ with $|E|=1$ and dividing by $t^2$ gives \eqref{sg}. Moreover $V(z_1,z_2)=\frac\pi{24}\tau^4F$ for $z_1\le z_2$, with $\tau^2=-s_g$ and $F=1+O(\mathrm{dist}^2)$, where $F$ is smooth in polar coordinates at $z_1$ up to the light cone \cite[Lemma 7]{C2}. So $V\ge c\tau^4$.
+
+\emph{Lower bounds for volumes.} For $y=\exp_z(-a(1,k))\le z$ and $x=\exp_z(a'(1,k'))\ge z$ in $K$
+\begin{equation}\label{low}
+V(y,z)\ge c\,\hh a^4e^2,\qquad V(y,x)\ge c\,(\hh a\hh a')^2\bigl(e+e'+|k-k'|^2\bigr)^2 .
+\end{equation}
+Indeed let $y',x'$ be the points with $\hh a,\hh a'$ in place of $a,a'$. Then $y\le y'\le z\le x'\le x$, $\tau(y',z)^2=\hh a^2e$, and by \eqref{sg} and $2(1-k\cdot k')=e+e'+|k-k'|^2$
+\[\tau(y',x')^2\ge\hh a^2e+\hh a'^2e'+\hh a\hh a'(e+e'+|k-k'|^2)-C(\hh a\hh a')^2|k-k'|^2 .\]
+\emph{Superadditivity.} For $y\le z\le w\le x$ the sets $I(y,w)$ and $I(z,x)$ meet in $I(z,w)$ and lie in $I(y,x)$. Hence
+\begin{equation}\label{sup}
+V(y,x)-V(z,w)\ge[V(y,w)-V(z,w)]+[V(z,x)-V(z,w)],
+\end{equation}
+and in the same way $V(y,x)-V(z,x)\ge V(y,x_1)-V(z,x_1)$ for $y\le z\le x_1\le x$.
+
+\begin{lemma}\label{LA}
+Let $\vartheta>0$, $\sigma\ge1$, and let all points be in $K$. With constants that depend on $K$ and $\vartheta$
+\begin{align*}
+\textup{(i)}\ &\int_{y\le z}e^{-\vartheta\sigma V(y,z)}\dd y\le C\sigma^{-1/2},&
+\textup{(ii)}\ &\iint_{y\le z\le x}e^{-\vartheta\sigma V(y,x)}\dd y\dd x\le C\sigma^{-3/2},\\
+\textup{(iii)}\ &\int_{z\le x}I(z)^2\dd z\le C\sigma^{-5/2},&
+\textup{(iv)}\ &\int_{z\le x}I(z)^4\dd z\le C\sigma^{-4},
+\end{align*}
+where $I(z)=\int_{y\le z}e^{-\vartheta\sigma V(y,x)}\dd y$. The same holds with time reversed.
+\end{lemma}
+\begin{proof}
+(i) By \eqref{area} and \eqref{low} the integral is at most $C\int a^3\min(1,\sigma^{-1/2}\hh a^{-2})\dd a$. (ii) The set of $(k,k')$ with $e+e'+|k-k'|^2\le t$ has measure at most $Ct^3$. So the integral is at most $C\iint a^3a'^3\sigma^{-3/2}(\hh a\hh a')^{-3}\dd a\dd a'$. (iii), (iv) Write $x=\exp_z(l(1,k))$ and $y=\exp_z(-a(1,k'))$, and let $R=\sigma^{1/2}\hh a^2$, $S=\sigma^{1/2}\hh l\hh a$. By \eqref{low} $\sigma V(y,x)\ge c\,[R^2e'^2+S^2(e+|k-k'|^2)^2]$. The set $\{e'\le t_1,|k-k'|^2\le t_2\}$ of $k'$ has measure at most $C\min(1,t_1)\min(1,t_2)$. Hence
+\[I(z)\le C\int a^3\min(1,R^{-1})\min(1,S^{-1})\,e^{-cS^2e^2}\dd a .\]
+Seen from $x$ we have $z=\exp_x(-l_1(1,k_1))$, and $l_1/l$ and $e_1/e$ lie between constants, because parallel transport along geodesics in $K$ stays in a compact set and $l^2e=l_1^2e_1$. By Minkowski's inequality the norm of $I$ in $L^p(dz)$ is at most
+\[C\int a^3\min(1,R^{-1})\Bigl[\int l^3\min(1,S^{-p-1})\dd l\Bigr]^{1/p}\dd a .\]
+For $p=2$ the bracket is at most $C(\sigma^{1/2}\hh a)^{-3}$ and the norm at most $C\sigma^{-5/4}\int a^3\hh a^{-7/2}\dd a$. For $p=4$ the bracket is at most $C(\sigma^{1/2}\hh a)^{-4}$ and the norm at most $C\sigma^{-1}\int a^3\hh a^{-3}\dd a$. Both integrals are finite, as $a\le L_0$.
+\end{proof}
+
+\section{Upper bounds for the variances}\label{upper}
+Let $\D_zG(\eta)=G(\eta+z)-G(\eta)$ be the change of a functional when a point is added. The Fock space formula of Last and Penrose \cite{LP} says
+\begin{equation}\label{fock}
+\Var G=\sum_{n\ge1}\frac{\rho^n}{n!}\int\bigl(\E\D^n_{z_1\dots z_n}G\bigr)^2\dd z_1\cdots\dd z_n .
+\end{equation}
+If $\nu$ is Poisson with mean $\mu$, the $k$-th difference of $F_\eps$ has the mean $\eps^kf^{(k)}(\eps\mu)$. We have $|f^{(k)}(s)|\le C(k+1)^me^{-7s/8}$. Since $s^{j/2}e^{-3s/4}\le(2j/3e)^{j/2}$ and $(j/e)^j\le j!$,
+\begin{equation}\label{fk}
+|f^{(k)}(\sigma V)f^{(k)}(\sigma V')|\,(\sigma^2VV')^{j/2}\le C(k+1)^{2m}(\tfrac23)^jj!\;e^{-\sigma(V+V')/8} .
+\end{equation}
+We use this with $V=V(y,x)$, $V'=V(y',x')$ and $\vol(I\cap I')\le(VV')^{1/2}$. The number $\frac23<1$ makes the sums over $n$ converge also for $\eps=1$.
+
+\emph{The operator.} By Mecke's formula, for $z_i\in J^-(x)$,
+\begin{equation}\label{DB}
+\begin{aligned}
+\E\D^n\Bop\phi(x)=c_1\sigma^{1/2}\eps^n\Bigl[&\sigma\int\phi(y)\,\one\{\text{all }z_i\in I(y,x)\}f^{(n)}(\sigma V(y,x))\dd y\\
+&+\sum_i\phi(z_i)\,\one\{z_j\in I(z_i,x),\,j\ne i\}f^{(n-1)}(\sigma V(z_i,x))\Bigr].
+\end{aligned}
+\end{equation}
+By \eqref{fk} with $j=n-1$ and Lemma~\ref{LA}(iii) the first term has a square norm of at most
+\[C_n'\,\sigma^{2-(n-1)}\int\Bigl(\int_{y\le z}e^{-\sigma V(y,x)/8}\dd y\Bigr)^2\dd z\le C_n\,\sigma^{1/2-n} .\]
+In the second term at most one $i$ contributes, the minimum. Its square norm is at most $C_n\sigma^{-(n-1)}\sigma^{-1/2}$ by \eqref{fk} and Lemma~\ref{LA}(i). Here $C_n=C\max|\phi|^2n^{2m+1}(\frac23)^n(n-1)!$. So the $n$-th term of \eqref{fock} is at most $(C_n/n!)\sigma^{3/2}\eps^n$, and the sum is at most $C\max|\phi|^2\sigma^{3/2}\eps$. This is the first bound in Theorem~\ref{T1}(a).
+
+\emph{The action, $n=1$.} We have
+\[\E\D_z\Act=-\frac{\sigma^{1/2}}\rho\Bigl[c_0+c_1\sigma\Bigl(\int_{y\le z}\!f+\int_{x\ge z}\!f\Bigr)+c_1\sigma^2\iint_{y\le z\le x}f'(\sigma V(y,x))\dd y\dd x\Bigr].\]
+By Lemma~\ref{LA}(i),(ii) this is at most $C\sigma/\rho$. The contribution to \eqref{fock} is at most $C\sigma^2/\rho$.
+
+\emph{The action, $n\ge2$.} Here $\E\D^n\Act=-c_1\sigma^{3/2}\rho^{-n}\sigma^{n-2}R_n$ with
+\begin{equation}\label{Rn}
+\begin{aligned}
+R_n={}&\sigma^2\iint_{y\le\text{all }z_i\le x}f^{(n)}(\sigma V(y,x))\dd y\dd x+f^{(n-2)}(\sigma V(z_{\min},z_{\max}))\\
+&+\sigma\int_xf^{(n-1)}(\sigma V(z_{\min},x))\dd x+\sigma\int_yf^{(n-1)}(\sigma V(y,z_{\max}))\dd y .
+\end{aligned}
+\end{equation}
+The last three terms are present only if one $z_i$ is below all others, or above them, or both, and then the others lie in the interval in question. We estimate the square norms with \eqref{fk}, $j=n-2$. For the first term put $w(z_1,z_2)=\iint_{y\le z_1,z_2\le x}e^{-\sigma V(y,x)/8}\dd y\dd x$. By Lemma~\ref{LA}(ii) $w\le C\sigma^{-3/2}$, and by (i) $\iint w=\iint V^2e^{-\sigma V/8}\le C\sigma^{-5/2}$. So the first term gives at most $C_n\sigma^{4-(n-2)}\iint w^2\le C_n\sigma^{2-n}$. The two integrals over one variable give at most $C_n\sigma^{2-(n-2)-5/2}$ by Lemma~\ref{LA}(iii), and the term without integral at most $C_n\sigma^{-(n-2)}$. Now $C_n=Cn^{2m+2}(\frac23)^n(n-2)!$, and the $n$-th term of \eqref{fock} is at most $(C_n/n!)\,\rho^{-n}\sigma^{3+2(n-2)+2-n}=(C_n/n!)\,\sigma\eps^n$. The sum over $n\ge2$ is at most $C\sigma^3/\rho^2\le C\sigma^2/\rho$. This is the upper bound of Theorem~\ref{T2}.\hfill$\square$
+
+\section{Lower bounds}\label{lower}
+\begin{lemma}\label{LB}
+Let $z<w$ be points of $K$ in a small convex ball of radius $r_1$, and let $s=\sigma V(z,w)\ge1$. Then
+\[\sigma\int_{x\ge w,\,x\in K}e^{-(\sigma V(z,x)-s)/2}\dd x\le Cs^{-3},\qquad\sigma\int_{y\le z,\,y\in K}e^{-(\sigma V(y,w)-s)/2}\dd y\le Cs^{-3},\]
+where $C$ does not depend on $\sigma$, $s$ and the distance of $z$ and $w$.
+\end{lemma}
+\begin{proof}
+Let $z=\exp_w(-l(1,k))$, $x=\exp_w(a(1,k'))$, $x'=\exp_w(\hh a(1,k'))$, $q=e'+|k-k'|^2$ and $\tau^2=\tau(z,w)^2=l^2e$. As in \eqref{low}, $\tau(z,x')^2\ge\tau^2+\frac12l\hh a(e+q)$, so
+\[\tau(z,x')^4-\tau^4\ge\tau^4\hh a/l+\tau^2\,l\hh a\,q .\]
+The factors $F$ of $V=\frac\pi{24}\tau^4F$ at $(z,x')$ and $(z,w)$ differ by at most $Cr_1\hh a$. This costs at most $Cr_1\hh a\tau^4$, which is small against $\tau^4\hh a/l$. Hence $\sigma(V(z,x)-V(z,w))\ge c\,[s\hh a/l+s^{1/2}\sigma^{1/2}l\hh a\,q]$. The set $\{q\le t\}$ of $k'$ has measure at most $Ct^2$. So the first integral is at most
+\[C\sigma\int a^3e^{-cs\hh a/l}\,\frac{\dd a}{s\sigma l^2\hh a^2}=\frac C{sl^2}\int a^3\hh a^{-2}e^{-cs\hh a/l}\dd a\le\frac C{sl^2}\Bigl(\frac ls\Bigr)^2 .\]
+The second integral is the same with time reversed.
+\end{proof}
+\emph{The action.} For $z<w$ near each other \eqref{Rn} is $R_2(z,w)=f(s)+(\text{three integrals})$. For $s'\ge s\ge1$ we have $|f'(s')|+|f''(s')|\le Cs^me^{-s}e^{-(s'-s)/2}$. Lemma~\ref{LB}, and \eqref{sup} for the double integral, give
+\begin{equation}\label{R2}
+|R_2(z,w)-f(s)|\le Cs^me^{-s}(2s^{-3}+s^{-6}),\qquad|f(s)|\ge cs^me^{-s}\ \text{for large }s .
+\end{equation}
+So there is a fixed $s_0$ with $|R_2|\ge c$ for $s\in[s_0,s_0+1]$, for all $\sigma$ and independently of the distance of $z$ and $w$. Near a pair of interior points of $K$ that are joined by a short null geodesic these pairs have a measure of at least $c\sigma^{-1/2}$. The term $n=2$ of \eqref{fock} gives $\Var\Act\ge\frac{\rho^2}2c_1^2\sigma^3\rho^{-4}\cdot c\sigma^{-1/2}$, the lower bound of Theorem~\ref{T2}.
+
+\emph{The operator.} Let $z_0\in\partial J^-(x)\setminus\{x\}$ with $\phi(z_0)\ne0$. If we move $z_0$ a little along its null geodesic towards $x$, there is only one null geodesic from $z_0$ to $x$, and it has no conjugate points. For $z\ll x$ near $z_0$ let $x=\exp_z(l(1,k))$, $x_1=\exp_z(r_1(1,k))$, $s=\sigma V(z,x)\in[s_0,s_0+1]$. By \cite[Theorem 3]{C2} $V(z,x)\le Ce^2$, and \eqref{low} gives $s_1:=\sigma V(z,x_1)\ge cs$. By the second form of \eqref{sup} and Lemma~\ref{LB} for $(z,x_1)$
+\[\sigma\int_{y\le z}e^{-(\sigma V(y,x)-s)/2}\dd y\le\sigma\int_{y\le z}e^{-(\sigma V(y,x_1)-s_1)/2}\dd y\le Cs^{-3}.\]
+So the bracket in \eqref{DB} for $n=1$ is $\phi(z)f(s)+O(\max|\phi|\,s^me^{-s}s^{-3})$, and it is not small for a large fixed $s_0$, which depends on $\phi$. These $z$ have a measure of at least $c\sigma^{-1/2}$. The term $n=1$ gives $\Var\Bop\phi(x)\ge\rho\,c_1^2\sigma\eps^2\cdot c\sigma^{-1/2}$, which is Theorem~\ref{T1}(b).\hfill$\square$
+
+\section{Fourth moments}\label{fourth}
+\begin{lemma}\label{LG}
+Let $\Phi$ be a functional of a Poisson process with intensity $\la$, with $\E\Phi=0$ and $\E\Phi^4<\infty$. Then $\E\Phi^4\le66\,\mathcal S^2+4\,\mathcal T$ with $\mathcal S=\int(\E(\D_u\Phi)^4)^{1/2}\dd\la(u)$ and $\mathcal T=\int\E(\D_u\Phi)^4\dd\la(u)$.
+\end{lemma}
+\begin{proof}
+Poincar\'e's inequality $\Var G\le\int\E(\D_uG)^2\dd\la$ gives $\E\Phi^2\le\mathcal S$. As $\D(\Phi^2)=2\Phi\D\Phi+(\D\Phi)^2$, it also gives
+\[\E\Phi^4\le\mathcal S^2+\int\E\bigl(\D_u(\Phi^2)\bigr)^2\dd\la\le\mathcal S^2+8(\E\Phi^4)^{1/2}\mathcal S+2\mathcal T\le\mathcal S^2+\tfrac12\E\Phi^4+32\,\mathcal S^2+2\mathcal T.\qedhere\]
+\end{proof}
+\emph{Proof of the second bound in Theorem~\ref{T1}(a).} $\binom nj\eps^j(1-\eps)^{n-j}$ is the probability that a binomial variable with $n$ trials has the value $j$. The probability of a value $\le m$ is at most $e^m(1-(1-e^{-1})\eps)^n$. So $|F_\eps(n)|\le Ce^{-\beta\eps n}$ and $|F_\eps(n+1)-F_\eps(n)|\le C\eps e^{-\beta\eps n}$ with $\beta=1-e^{-1}$. For $z\in J^-(x)$
+\[|\D_z\Bop\phi(x)|\le C\max|\phi|\,\sigma^{1/2}\eps\Bigl[e^{-\beta\eps n(z,x)}+\eps\sum_{y\in\eta,\,y<z}e^{-\beta\eps n(y,x)}\Bigr].\]
+The fourth power of the sum is a sum over patterns with $i\le4$ different points $y_1,\dots,y_i$. By Mecke's formula and H\"older's inequality its mean is at most $C\sum_{i=1}^4(\rho I(z))^i$, with $I(z)$ as in Lemma~\ref{LA} for some $\vartheta>0$; here we use $\E e^{-t\eps\nu}\le e^{-(1-e^{-t})\eps\mu}$ for a Poisson variable $\nu$ with mean $\mu$. As $\eps^4\rho^i=\eps^{4-i}\sigma^i$,
+\begin{equation}\label{D4}
+\E|\D_z\Bop\phi(x)|^4\le C\max|\phi|^4\,\sigma^2\eps^4\Bigl[e^{-\vartheta\sigma V(z,x)}+\sum_{i=1}^4\eps^{4-i}(\sigma I(z))^i\Bigr].
+\end{equation}
+We claim that
+\begin{equation}\label{powers}
+\int_{z\le x}(\sigma I)^{i/2}\dd z\le C\sigma^{-1/2},\qquad\int_{z\le x}(\sigma I)^i\dd z\le C\qquad(i=1,2,3,4).
+\end{equation}
+For the first: $i=4$ is Lemma~\ref{LA}(iii). For $i=2$ the integral is $\sigma\int V(y,x)e^{-\vartheta\sigma V(y,x)}\dd y\le C\sigma^{-1/2}$ by (i). For $i=3$ use $t^{3/2}\le t+t^2$. For $i=1$ use $V(y,x)\ge V(z,x)$, hence $I(z)\le e^{-\vartheta\sigma V(z,x)/2}\,I'(z)$ with $I'$ for $\vartheta/2$, and Schwarz' inequality:
+\[\int(\sigma I)^{1/2}\dd z\le\Bigl(\int e^{-\vartheta\sigma V(z,x)/2}\dd z\Bigr)^{1/2}\Bigl(\int\sigma I'\dd z\Bigr)^{1/2}\le C\sigma^{-1/4}\sigma^{-1/4}.\]
+For the second: $i=1,2$ follow from the first, $i=4$ is Lemma~\ref{LA}(iv), and $t^3\le t^2+t^4$. Now Lemma~\ref{LG} applies to $\Phi=\Bop\phi(x)-\E\Bop\phi(x)$ with $\mathcal S\le C\max|\phi|^2\rho\,\sigma\eps^2\sigma^{-1/2}=C\max|\phi|^2\sigma^{5/2}/\rho$ and
+\[\mathcal T\le C\max|\phi|^4\,\rho\,\sigma^2\eps^4=C\max|\phi|^4\,\frac{\sigma^6}{\rho^3}\le C\max|\phi|^4\Bigl(\frac{\sigma^{5/2}}\rho\Bigr)^2 .\qquad\square\]
+
+\section{One sprinkling: proof of Theorem \ref{T3}}\label{one}
+Now $\sigma=\rho$, $\eps=1$ and $\Act=-\rho^{-1/2}[c_0\#\eta+c_1G]$ with $G=\sum_{y<x\text{ in }\eta}b_{n(y,x)}$, $b_n=0$ for $n>m$. The idea: a fourfold difference removes everything except the terms that couple two small regions. No estimate of $\E\D_zG$ is needed. Many independent pairs of such regions are then placed along the joint.
+
+\emph{Two small balls near a regular joint point $o$.} Near $o$ let $K=\{T_1\ge0,T_2\ge0\}$ with smooth $T_i$ and independent $dT_1,dT_2$. On future causal vectors $dT_1$ and $-dT_2$ are $\ge0$. If $P=p$, then $dT_1$ vanishes on future causal vectors only in the direction $k_1$ of the null geodesic from $p$ to $o$; if $Q=q$, then $dT_2$ vanishes only in the direction $k_2$ of the one from $o$ to $q$; for hypersurfaces there is no such direction. Fix a future null vector $k_0$ at $o$ that is not parallel to $k_1$ or $k_2$, and a vector $Z_0$ with $dT_1(Z_0)=1$, $dT_2(Z_0)=1+|dT_2(k_0)|$. For small $l$ put $v_0=\exp_o(lZ_0)$, $u_0=\exp_{v_0}(lk_0)$, and let $B,B'$ be the balls of radius $rl$ around $v_0,u_0$ with a small fixed $r$. They lie in the interior of $K$. Let $\La=\rho l^4\ge1$, let $O$ be a small fixed ball around $o$ of radius $r_2$, and $s(v,u)=|s_g(v,u)|$. Below always $v\in B$, $u\in B'$. Constants do not depend on $l$ and are uniform for $o$ near a given regular point.
+
+\begin{lemma}[far ends]\label{LC}
+For small $l$: if $y\in K\setminus O$ and $y\le v$, $y\le u$, then $V(y,u)\ge cl^2$. If $x\in K\setminus O$ and $x\ge v$, $x\ge u$, then $V(v,x)\ge cl^2$.
+\end{lemma}
+\begin{proof}
+If $P$ is a hypersurface, $J^-(v)\cap K$ shrinks to $o$ for $l\to0$, and there is no such $y$. Let $P=p$. For $l\to0$ such $y$ accumulate only at points $\bar y$ of the null geodesic from $p$ to $o$, since $p\le\bar y\le o$ and $o\in\partial J^+(p)$. This geodesic is the only causal curve from $\bar y$ to $o$, and there are no conjugate points on it. By \cite[Theorem 3]{C2} there is near $(\bar y,o)$ a smooth $U$ with $y\le z$ if and only if $U(y,z)\ge0$, with $V\ge cU^2$ there, and $d_zU(\bar y,o)$ is a negative multiple of $\ip{k_1}\cdot$. Since $u-v=l(k_0+O(r)+O(l))$ and $\ip{k_1}{k_0}<0$, we get $U(y,u)\ge U(y,u)-U(y,v)\ge cl$. The set of the $\bar y$ is compact. The second statement is the same with time reversed.
+\end{proof}
+\begin{lemma}[near ends]\label{LD}
+$\displaystyle\int_{y\in K,\,y\le v,\,y\le u}\rho\,e^{-c\rho(V(y,v)+V(y,u))}\dd y\le C\bigl(1+\rho^{1/2}s(v,u)\bigr)$, and the same for $x\ge v,u$.
+\end{lemma}
+\begin{proof}
+The part $y\notin O$ is at most $C\rho e^{-c\rho l^2}\le C$, since $\rho l^2\ge\rho^{1/2}$. Let $y\in O$. We write $y=\exp_u(-a(1,k))$, $v=\exp_u(-l'(1,k_d))$ and $|k_d|^2=1+h$. Then $l'/l$ lies between constants, $s_g(v,u)=l'^2h$ and $|h|\le Cr$. Let $\alpha=|k-k_d|$. In flat space the squared distance of $y$ and $v$ is $-(a-l')(ae+l'h)+al'\alpha^2$, and the error in \eqref{sg} is at most $C(al'\alpha)^2$. As $y\le v$,
+\begin{equation}\label{Y}
+al'\alpha^2(1-Cal')\le(a-l')(ae+l'h),\qquad\text{so }a\ge l'\text{ and }\alpha^2\le3ae/l'+3\max(h,0).
+\end{equation}
+\emph{Directions with $\alpha\le\alpha_0$}, $\alpha_0$ small and fixed. Since $dT_1(k_0)>0$, the condition $T_1(y)\ge0$ forces $a\le Cl$. The $k$ with $e\in de$ and $\alpha^2\le t$ have measure at most $Ct\dd e$, and $V(y,u)\ge ca^4e^2$. This part is at most
+\[C\rho l^4\int\bigl(e+\max(h,0)\bigr)e^{-c\La e^2}\dd e\le C\bigl(1+\La^{1/2}\max(h,0)\bigr)\le C(1+\rho^{1/2}s).\]
+\emph{Directions with $\alpha\ge\alpha_0$.} By \eqref{Y} $e\ge cl/a$, so $V(y,u)\ge ca^2l^2$, and $\rho\int a^3e^{-c\rho a^2l^2}\dd a\le C/\La$.
+\end{proof}
+\begin{lemma}\label{LE}
+If $y,x\in K$ and $y\le v,u\le x$, then $V(y,x)\ge c\,s(v,u)^2$.
+\end{lemma}
+\begin{proof}
+If $y$ or $x$ is not in $O$, use Lemma~\ref{LC} and $s\le Cl^2$. Let both be in $O$. The case $u\le v$ is impossible, and if $v\le u$, then $V(y,x)\ge V(v,u)\ge cs^2$. Let $h>0$, and let $x=\exp_u(a'(1,k'))$, $\alpha'=|k'-k_d|$, $t_1=ae/l'h$, $t_2=a'e'/l'h$. Now \eqref{Y} and the same calculation for $x\ge v$ read
+\begin{equation}\label{XY}
+\frac{\alpha^2}h\le\Bigl(1-\frac{l'}a\Bigr)(1+t_1)(1+Cal'),\qquad\frac{\alpha'^2}h\ge\Bigl(1+\frac{l'}{a'}\Bigr)(1-t_2)(1-Ca'l').
+\end{equation}
+As in \eqref{low}, $\tau(y,x)^2\ge\frac12l'h(a+a')(t_1+t_2)+\frac12aa'|k-k'|^2$. Let $\gamma=l'/a+l'/a'=l'(a+a')/aa'$. We show $\tau(y,x)^2\ge cl'^2h=cs$.
+
+If $t_1+t_2\ge\frac1{16}\min(1,\gamma)$, the first term is enough, because $a\ge l'$ and $(a+a')\gamma\ge4l'$. Otherwise \eqref{XY} gives $\alpha'^2-\alpha^2\ge\frac12\gamma h$ and $\alpha^2\le1.1\,h$, if $r_2$ is small; note $al'\le r_2^2l'/a$ and $a'l'\le r_2^2\min(1,l'/a')$. If $a'\ge l'$ and $|k-k'|^2\ge h$, the second term is at least $\frac12l'^2h$. If $a'\ge l'$ and $|k-k'|^2<h$, then $\alpha+\alpha'\le4h^{1/2}$, so $|k-k'|\ge\alpha'-\alpha\ge\frac18\gamma h^{1/2}$, and the second term is at least $hl'^2(a+a')^2/128aa'\ge hl'^2/32$. If $a'<l'$, then $\alpha'^2\ge0.9(1+l'/a')h$, so $|k-k'|^2\ge c\,hl'/a'$, and the second term is at least $c\,al'h\ge cl'^2h$.
+\end{proof}
+\begin{lemma}\label{LF}
+$\E(\D_v\D_uG)^4\le Ce^{-c\rho s(v,u)^2}$ for $\La\ge1$.
+\end{lemma}
+\begin{proof}
+$\D_v\D_uG$ is a sum over the pairs $y\in\eta\cup\{v\}$, $x\in\eta\cup\{u\}$ with $y\le v,u\le x$ of second, first or zeroth differences of $b$. These are bounded and vanish if $n_\eta(y,x)>m$. So $|\D_v\D_uG|\le CX$, where $X$ is the number of these pairs with $n_\eta(y,x)\le m$. $\E X^4$ is a sum over patterns of at most four pairs, with at most four different $y$ and four different $x$. By Mecke's formula a pattern with $i$ points $y$ and $j$ points $x$ of $\eta$ gives at most $\rho^{i+j}$ times the integral of the smallest of the probabilities that its pairs have at most $m$ points between them. Each is at most $Ce^{-\rho V(y,x)/2}$, so the smallest is at most $C\prod e^{-\rho V(y,x)/8}$, the product over the pairs. By Lemma~\ref{LE} $V(y,x)$ is at least one fifth of $V(y,v)+V(y,u)+V(v,x)+V(u,x)+cs^2$, and every point belongs to a pair. By Lemma~\ref{LD} the pattern gives at most $Ce^{-c\rho s^2}(1+\rho^{1/2}s)^{i+j}$.
+\end{proof}
+
+\emph{The fourfold difference.} Write $\eta=S_1+S_2+Z$ with $S_1=\eta\cap B$, $S_2=\eta\cap B'$, and let $S_1',S_2'$ be independent copies. Put
+\[W=G(S_1,S_2,Z)-G(S_1',S_2,Z)-G(S_1,S_2',Z)+G(S_1',S_2',Z).\]
+\emph{Second moment.} The terms of \eqref{fock} with one point in $S_1$ or $S_1'$ and one in $S_2$ or $S_2'$ give $\E W^2\ge4\rho^2\int_B\int_{B'}(\E\D_v\D_uG)^2$. Here $\E\D_v\D_uG=R_2(v,u)$ with $\sigma=\rho$. By \eqref{R2} it is at least $c$ in absolute value if $v\ll u$ and $\rho V(v,u)\in[s_0,s_0+1]$, and $c$ does not depend on $l$. For $\La\ge\La_0$ these pairs have measure at least $cl^4\cdot l^2\rho^{-1/2}$. So $\E W^2\ge c\rho^{3/2}l^6=c\La^{3/2}$.
+
+\emph{Fourth moment.} For fixed $(S_1,S_1',Z)$ let $H(S_2)=G(S_1,S_2,Z)-G(S_1',S_2,Z)$. Then $W$ is the difference of two independent copies of $H$. Lemma~\ref{LG} for $S_2$ and Minkowski's inequality in $L^2$ of the other variables give
+\[\E W^4\le C\Bigl(\rho\int_{B'}(\E(\D_uH)^4)^{1/2}\dd u\Bigr)^2+C\rho\int_{B'}\E(\D_uH)^4\dd u .\]
+$\D_uH$ is the difference of two copies of $\D_uG$ as a function of $S_1$. In the same way
+\[(\E(\D_uH)^4)^{1/2}\le C\rho\int_B(\E(\D_v\D_uG)^4)^{1/2}\dd v+C\Bigl(\rho\int_B\E(\D_v\D_uG)^4\dd v\Bigr)^{1/2}\le C\La^{1/2}\]
+by Lemma~\ref{LF} and $\vol\{v\in B:s(v,u)\le t\}\le Cl^2t$. So $\E W^4\le C(\La^3+\La^2)$. The inequality of Paley and Zygmund gives
+\begin{equation}\label{PZ}
+\Pro(|W|\ge c_1'\La^{3/4})\ge c_2'>0\qquad\text{for }\La\ge\La_0,
+\end{equation}
+where $c_1',c_2'$ do not depend on $l$ and $o$. For an interval $J$ of length $\ell_J$ and fixed $Z$, Schwarz' inequality, applied twice, gives $\Pro(G\in J|Z)^4\le\Pro(|W|\le2\ell_J|Z)$. The same holds for $c_0\#\eta+c_1G$ with $c_1W$ in place of $W$, since $\#\eta$ is additive.
+
+\emph{Many pairs of balls.} Take $M$ different regular points $o_1,\dots,o_M$ of the joint in a small neighbourhood of $o$ in which $\Sigma$ is a spacelike acausal surface. Take balls $B_j,B_j'$ of one size $l=l(M)$ at them, $W_j$ the corresponding differences, $S^j$ the points in $B_j\cup B_j'$, and $Z$ the points outside all balls.
+
+(i) \emph{Different pairs of balls do not interact.} Let $y\le x$ in $K$ be such that $I(y,x)$ meets the balls at $o_i$ and at $o_j$, $i\ne j$. For $l\to0$ a limit satisfies $y\le o_i,o_j\le x$. If $P$ is a hypersurface, then $y=o_i=o_j$, which is impossible. If $P=p$ and $y\ne p$, then $y$ lies on the null geodesics from $p$ to $o_i$ and to $o_j$. If these are different, $p\ll o_i$ or $p\ll o_j$; if they are part of one geodesic, $o_i$ and $o_j$ are causally related. Both are impossible, so $y\to p$. In the same way $x\to q$. Hence for small $l$ all such $I(y,x)$ contain one fixed interval $I(p',q')$ with $p\ll p'\ll q'\ll q$, or there are no such pairs. Outside an event of probability at most $Ce^{-c\rho}$, which depends only on $Z$, this interval has more than $m$ points of $Z$, and these pairs contribute nothing. Then
+\[c_0\#\eta+c_1G=\text{const}(Z)+\sum_{j=1}^M\Psi_j(S^j,Z),\]
+and for fixed $Z$ the $\Psi_j$ are independent.
+
+(ii) \emph{Most $W_j$ are large.} Let $\pi_j(Z)=\Pro(|W_j|\ge c_1'\La^{3/4}|Z)$. Then $\E\pi_j\ge c_2'$ by \eqref{PZ}. By Lemma~\ref{LC}, now with small disjoint balls $O_j$ around the $o_j$ in place of $O$ and constants that depend on $M$, pairs with an end outside $O_j$ do not contribute to $W_j$, except on an event of probability at most $C\rho^2e^{-c\rho l^2}$. The intervals of the other pairs lie in slightly larger balls, which are also disjoint. So up to this error the $\pi_j$ are independent, and Chebyshev's inequality gives $\Pro(\sum_j\pi_j\le c_2'M/4)\le C/M+o(1)$ for $\rho\to\infty$.
+
+(iii) \emph{Conclusion.} For fixed $Z$ outside the event in (i) $\Pro(\Psi_j\in J|Z)\le(1-\pi_j)^{1/4}\le1-\pi_j/4$ for intervals $J$ of length $c\La^{3/4}$. The inequality of Kolmogorov and Rogozin \cite{Ro} bounds the concentration function of a sum of independent variables by $C(\sum_j(1-Q_j))^{-1/2}$, $Q_j$ the concentration functions of the summands. Since $\rho^{-1/2}\La^{3/4}=l^3\rho^{1/4}$,
+\[\sup_a\Pro\bigl(|\Act-a|\le c\,l(M)^3\rho^{1/4}\bigr)\le Ce^{-c\rho}+\frac CM+o(1)+\frac C{M^{1/2}} .\]
+If $\delta(\rho)\to0$, then $\delta(\rho)\le c\,l(M)^3$ for large $\rho$. So the upper limit of $\sup_a\Pro(|\Act-a|\le\delta(\rho)\rho^{1/4})$ is at most $CM^{-1/2}$ for every $M$.\hfill$\square$
+
+\section{Cusps: proof of Theorem \ref{T4}}\label{cusps}
+(a) For a random variable $X$ and a number $L$ we have $\E|X-L|^2=\Var X+(\E X-L)^2$. By \eqref{means} the means converge after the scaling. So convergence in mean square is equivalent to $\Var\to0$ after the scaling. By Theorem~\ref{T1} the variance has the exact order $\sigma^{5/2-3/7}/\rho=\sigma^{29/14}/\rho$ in the first case, and $\sigma^{5/2}/\rho$ in the second. Convergence in mean square implies convergence in probability. Conversely, let $X=X(\rho)$ be the scaled variable, let $\Var X\ge s>0$ along a sequence, and suppose that $X\to L$ in probability. By Theorem~\ref{T1} $\E(X-\E X)^4\le C(\Var X)^2$. The inequality of Paley and Zygmund gives
+\[\Pro\bigl(|X-\E X|^2\ge\tfrac12\Var X\bigr)\ge\frac{(\Var X)^2}{4\,\E(X-\E X)^4}\ge c>0 .\]
+But $\E X\to L$, so $X-\E X\to0$ in probability, a contradiction.
+
+(b) In the same way with Theorem~\ref{T2}: the variance of $\sigma^{-3/14}\Act$ is at most $C\sigma^{11/7}/\rho$ and at least $c(\sigma^{29/28}/\rho)^2$.
+
+(c) \emph{A non-empty joint has a regular point.} At $z\in\Sigma$ the sheets of $\partial J^+(P)$ are described by the functions of the list $\ell_P(z)$ of \cite[Section 2]{C4}: one function $U_i$ for each null geodesic without conjugate points, $U_i\ge0$ meaning that points are reached near this geodesic, and three functions $\tau,a,b$ for a cusp, where the condition is $\tau\ge\min_\theta(\theta^4+a\theta^2+b\theta)$. The same holds for $\partial J^-(Q)$, and in general position all these functions together have independent differentials at $z$. So near $z$ there are points $o$ at which exactly one sheet of each kind passes: one $U_i=0$ and the other conditions violated, or, if there is only the cusp, $a>0$ and $\tau$ equal to the minimum, which is then non-degenerate. Such $o$ is a regular point of the joint, with transversality from the independence. So Theorem~\ref{T3} applies. With $\delta=M'\rho^{3/14-1/4}$ it shows that the family is not tight.
+
+\emph{The joint of the intervals in \cite[Theorem 1]{C4} is not empty.} There $y_0,x_0$ are the ends of a null geodesic that is the only causal curve from $y_0$ to $x_0$, $p$ is close to $y_0$, $q$ close to $x_0$, and $p\ll q$. Let $\zeta$ be a short null geodesic from $y_0$ in another direction. It lies in $\partial J^+(y_0)$, and its end $z_1$ is not in $J^-(x_0)$, since otherwise there would be a second causal curve from $y_0$ to $x_0$. For $p$ close to $y_0$ and $q$ close to $x_0$ the null geodesic from $p$ with a direction close to that of $\zeta$ has the same two properties, because short null geodesics lie in the boundary of the future of their starting point and the relation $\le$ is closed. It starts at $p\in I^-(q)$ and ends outside $J^-(q)$. So it meets $\partial J^-(q)$, and this point is in $\Sigma$.
+
+\emph{Averages.} The variance of the average of $n$ independent copies of $\rho^{-3/14}\Act$ lies between $c\rho^{1/14}/n$ and $C\rho^{4/7}/n$.\hfill$\square$
+
+\section{Numbers}\label{numbers}
+Two programs simulate sprinklings into a flat causal interval of volume $1$, with four layers, in floating point. They use different ways to sample and to count. The errors are standard errors, for a variance from the fourth moment. $\mathrm{Op}$ is $\sum_yb_{n(y,q)}$ at the upper end $q$, the sum in the operator for the field $1$; its exact mean is $1-e^{-\rho}$ \cite[Proposition 11.2]{Ag}. $\Act$ is the action without smearing, $\Act_4$ the one with $\sigma=\rho/4$.
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+$\rho$&sprinklings&$\Var\mathrm{Op}/\rho^{1/2}$&mean of $\Act$&$\Var\Act$&$\Var\Act/\rho^{1/2}$&mean of $\Act_4$&$\Var\Act_4$\\\hline
+$200$&$20000$&$529\pm6$&$6.7\pm0.2$&$1228\pm13$&$86.9\pm0.9$&$5.480\pm0.009$&$1.49\pm0.02$\\
+$800$&$6000$&$680\pm12$&$6.9\pm0.9$&$4860\pm90$&$172\pm3$&$6.64\pm0.03$&$5.8\pm0.1$\\
+$3200$&$2000$&$822\pm27$&$9.0\pm2.7$&$14600\pm500$&$258\pm8$&$7.24\pm0.10$&$18.9\pm0.6$\\
+$6400$&$300$&$775\pm75$&$-6.5\pm8.5$&$21600\pm1500$&$271\pm19$&$7.8\pm0.3$&$31\pm3$
+\end{tabular}
+\end{center}
+The mean of $\Act$ tends to the area $8.68$ of the joint. For the operator the numbers agree with the order $\rho^{1/2}$ and stay below the limit $970$ of \cite{Ag}, which is approached slowly. For the action the local exponent of $\Var\Act$ is $0.99\pm0.02$ between $\rho=200$ and $800$, $0.79\pm0.03$ between $800$ and $3200$, and $0.57\pm0.11$ between $3200$ and $6400$. Theorem~\ref{T2} has the exponents $\frac12$ and $1$ in its two bounds. \emph{The simulation does not confirm the exponent $\frac12$.} The last value is compatible with it, but its error is large. Neighbouring exponents share a density, so their errors are not independent; and for the $300$ sprinklings at $\rho=6400$ the fourth moment of a normal law would give $\pm0.13$ in place of $\pm0.11$. The logarithm of \cite{Ya} cannot be seen at these densities: it contributes $0.53\log\rho$ to $\Var\Act/\rho^{1/2}$, which is only $4.7$ at $\rho=6400$, where the simulation gives $271\pm19$. At this density the standard deviation of $\Act$ is $147$, seventeen times the area of the joint, and $51\pm3$ per cent of the values are positive. For $\sigma=\rho/4$ the local exponents are $0.98\pm0.02$, $0.85\pm0.03$ and $0.73\pm0.12$.
+
+The second program gave $\Var\Act=5100\pm180$ at $\rho=800$ and $12900\pm1700$ at $\rho=3200$ with $1500$ and $150$ sprinklings, within $1.2$ standard errors of the table. It also simulates a causal interval that contains a thin lens and simple cusps, scaled to volume $1$. There $\Var\Act=731\pm46$ at $\rho=200$ and $2400\pm300$ at $\rho=800$, less than in flat space at the same densities. This is one region at low densities, and it tests no asymptotic statement.
+
+\emph{Programs.} The folder \texttt{programs} contains \texttt{scatter.py} (the table), \texttt{mc.py} (the second program) and \texttt{exact.py}, which checks exponents, units and the flat identities behind \eqref{low}, \eqref{Y} and \eqref{XY} in rational arithmetic. Each has a short test and a control that must fail. No theorem depends on them; that $J_0>0$ depends on \texttt{certJ.py} of \cite{C1}. They do not test Theorem~\ref{T4}: at $\rho=6400$ the numbers $\rho^{1/4}$ and $\rho^{3/14}$ differ only by the factor $1.37$, so no simulation of this kind can.
+
+\section{Search for earlier work}\label{search}
+The search was made on 24 December 2026 and has gaps. \emph{Searched:} DataCite, which covers Zenodo and OSF, with general words on fluctuations and variance in causal set theory (243 records, 60 of them listed; a second query with 33 records completely); one title query on INSPIRE; the pull requests of \cite{K} by title and its issues with the word ``variance''; one general web search. \emph{Read:} in \cite{Ya} Sections 1 to 6 and the proof of Theorem 5.11; in \cite{Ag} Sections 1, 8, 11, 13, 14 and parts of the others; the section named above in \cite{So}; the statements in \cite{MYZ}. \emph{Known to us only from descriptions or quotations:} \cite{He1,He2,He3,An,Kh}, the simulation in \cite{Ka}, and a preprint of Ma \cite{Ma} on operators of least variance. On 25 December 2026 a second short search with other general words (DataCite, INSPIRE, GitHub, the names of $100$ of the $111$ branches of \cite{K}) found nothing closer. \emph{Not searched:} the search pages of Zenodo, HAL and hexagonmath.org, MathOverflow, the contents of the branches of \cite{K}, theses. We have not checked the proofs in \cite{Ya,Ag}.
+
+\emph{What is added here}, as far as this search goes: the order of the variance of the operator in curved spacetimes with caustics, and the fourth moment, which gives the necessity of the condition also for convergence in probability; for the action the two bounds in regions of any size with caustics; Theorem~\ref{T3} for such regions; and the comparison with the divergence $\rho^{3/14}$ of the means.
+
+\section*{Use of AI tools}
+Artificial intelligence was used for assistance in this work: in finding and writing the proofs, in the programs, in the literature search, in the internal checks and in the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\footnotesize\itemsep0pt\parskip0pt
+\bibitem{Ag} S.~Agnese, Local fluctuations of the Benincasa--Dowker--Glaser operator in four dimensions, Zenodo, 20 December 2026, doi:10.5281/zenodo.25461919.
+\bibitem{An} Anonymous, Fluctuations of the two-dimensional causal-set action, Zenodo, 3 December 2026, doi:10.5281/zenodo.24770869.
+\bibitem{ASS} S.~Aslanbeigi, M.~Saravani, R.~D.~Sorkin, Generalized causal set d'Alembertians, JHEP 06 (2014) 024, arXiv:1403.1622.
+\bibitem{BD} D.~M.~T.~Benincasa, F.~Dowker, The scalar curvature of a causal set, Phys.\ Rev.\ Lett.\ 104 (2010) 181301, arXiv:1001.2725.
+\bibitem{BLMS} L.~Bombelli, J.~Lee, D.~Meyer, R.~D.~Sorkin, Space-time as a causal set, Phys.\ Rev.\ Lett.\ 59 (1987) 521--524.
+\bibitem{C1} A.~Canli, Light-cone cusps and the continuum limit of the causal set d'Alembertian in four dimensions, preprint, version 1.3, 2026, \texttt{github.com/arhancanli/quantavane-causal-set-caustics}.
+\bibitem{C2} A.~Canli, The continuum limit of the four-dimensional causal set action in regions without null conjugate points, preprint, version 1.4, 2026, \texttt{github.com/arhancanli/quantavane-causal-set-continuum-limit}.
+\bibitem{C3} A.~Canli, Volume-kernel causal set d'Alembertians at light-cone cusps: stability in flat space or a continuum limit, not both, preprint, version 1.1, 2026, \texttt{github.com/arhancanli/quantavane-causal-set-stability-at-cusps}.
+\bibitem{C4} A.~Canli, The mean causal set action of regions whose light cones have cusps, preprint, version 1.0, 2026, \texttt{github.com/arhancanli/quantavane-causal-set-action-at-cusps}.
+\bibitem{He1} Z.~He, Light-cone covariance and the leading four-dimensional pointwise causal-set variance, Zenodo, 10 December 2026, DOI 10.5281/zenodo.25030467 (removed from Zenodo; metadata at DataCite).
+\bibitem{He2} Z.~He, Four-dimensional BDG fluctuations from intersecting null tubes, Zenodo, 10 December 2026, DOI 10.5281/zenodo.25034521 (removed from Zenodo; known to us only from the metadata at DataCite).
+\bibitem{He3} Z.~He, Variance and Gaussian fluctuations of the smeared causal-set action in a flat diamond, Zenodo, 5 December 2026, DOI 10.5281/zenodo.24871357; see also DOI 10.5281/zenodo.25033434 and 10.5281/zenodo.25068303 (all removed from Zenodo; known to us only from the metadata at DataCite).
+\bibitem{K} E.~Kalviainen (author of the commits), q5m-ai/causal-sets, public repository, 2026, \texttt{github.com/q5m-ai/causal-sets}, pull request 164, note \texttt{curved4-complete-action-obstruction.md}. The repository says that its written results are neither Lean proofs nor independently accepted.
+\bibitem{Ka} S.~Kaneko, Renewal structure and critical dimension of causal set d'Alembertians, Zenodo, 2 October 2026, doi:10.5281/zenodo.23091783.
+\bibitem{Kh} A.~M.~Khedayr, A stable smeared causal-set d'Alembertian in four dimensions: computer-assisted proofs, curvature coupling and fluctuations, version 3, Zenodo, 10 December 2026, doi:10.5281/zenodo.25056533.
+\bibitem{LP} G.~Last, M.~D.~Penrose, Poisson process Fock space representation, chaos expansion and covariance inequalities, Probab.\ Theory Relat.\ Fields 150 (2011) 663--690.
+\bibitem{Ma} N.~Ma, Irreducible link-layer variance floor, exact minimum-variance $L$-layer Benincasa--Dowker operators, Hilbert-matrix asymptotic collapse, and Sorkin smearing phase transitions in causal-set scalar curvature, Zenodo, 13 December 2026, doi:10.5281/zenodo.25135954.
+\bibitem{MYZ} H.~Moradi, Y.~K.~Yazdi, M.~Zilh\~ao, Fluctuations and correlations in causal set theory, Class.\ Quantum Grav.\ 42 (2025) 045017, arXiv:2407.03395.
+\bibitem{Ro} B.~A.~Rogozin, On the increase of dispersion of sums of independent random variables, Theory Probab.\ Appl.\ 6 (1961) 97--99.
+\bibitem{So} R.~D.~Sorkin, Does locality fail at intermediate length-scales?, in: Approaches to Quantum Gravity, ed.\ D.~Oriti, Cambridge University Press, 2009, 26--43, arXiv:gr-qc/0703099.
+\bibitem{Ya} S.~Yan, Unconditional variance bounds and quantitative central limit theorems for the 4D smeared Benincasa--Dowker--Glaser action, Zenodo, 22 December 2026, doi:10.5281/zenodo.25523945.
+\end{thebibliography}
+\end{document}

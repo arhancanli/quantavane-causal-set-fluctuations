@@ -1,0 +1,43 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh stops with an error if the program fails (pipefail) or if no line
+# of its whole output begins with the RESULT text that is given as first argument.
+# The long simulation runs behind the tables of the paper are not repeated here.
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numpy
+        run: python3 -m pip install numpy==2.5.4
+      - name: Exponents, units and identities, rational arithmetic
+        run: |
+          ./run_and_check.sh "RESULT exact all identities hold" python3 exact.py
+      - name: Exponents, units and identities, control
+        run: |
+          ./run_and_check.sh "RESULT exact control: the changed identities fail, as they must" python3 exact.py wrong
+      - name: Simulation in flat space against exact means
+        run: |
+          ./run_and_check.sh "RESULT scatter the exact means are reproduced" python3 scatter.py
+      - name: Simulation in flat space, control with a changed layer coefficient
+        run: |
+          ./run_and_check.sh "RESULT scatter control: the changed coefficient is detected, as it must be" python3 scatter.py control
+      - name: Second program, lens switched off, against flat space
+        run: |
+          ./run_and_check.sh "RESULT mc with the lens off the flat values are reproduced" python3 mc.py check
+      - name: Second program, control with the lens on
+        run: |
+          ./run_and_check.sh "RESULT mc control: the lens is seen, as it must be" python3 mc.py control
