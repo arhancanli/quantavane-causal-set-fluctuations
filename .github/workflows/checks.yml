@@ -35,6 +35,24 @@ jobs:
       - name: First-order term, control with one wrong sign
         run: |
           ./run_and_check.sh "RESULT first_term control: the changed row is detected, as it must be" python3 first_term.py control
+      - name: Second-order coefficient, flat and in constant curvature
+        run: |
+          ./run_and_check.sh "RESULT second_term the moments, the constant c_2 and the closed formula are reproduced" python3 second_term.py
+      - name: Second-order coefficient, control with a changed layer and a wrong power
+        run: |
+          ./run_and_check.sh "RESULT second_term control: the changed layer and the wrong power are detected, as they must be" python3 second_term.py control
+      - name: Crease of a light cone in flat space
+        run: |
+          ./run_and_check.sh "RESULT crease the two formulas agree with the definition" python3 crease.py
+      - name: Crease, control with a changed weight
+        run: |
+          ./run_and_check.sh "RESULT crease control: the changed weight is detected, as it must be" python3 crease.py control
+      - name: Constant of the cusp term
+        run: |
+          ./run_and_check.sh "RESULT cusp_constant the published constant is reproduced within the tolerance" python3 cusp_constant.py
+      - name: Constant of the cusp term, control with a kernel that violates a condition
+        run: |
+          ./run_and_check.sh "RESULT cusp_constant control: the test fails, as it must" python3 cusp_constant.py control
       - name: Middle of a closed universe against the expansion by hand
         run: |
           ./run_and_check.sh "RESULT interior the expansion by hand is reproduced" python3 interior.py
