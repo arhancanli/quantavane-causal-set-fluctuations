@@ -35,6 +35,12 @@ jobs:
       - name: First-order term, control with one wrong sign
         run: |
           ./run_and_check.sh "RESULT first_term control: the changed row is detected, as it must be" python3 first_term.py control
+      - name: Middle of a closed universe against the expansion by hand
+        run: |
+          ./run_and_check.sh "RESULT interior the expansion by hand is reproduced" python3 interior.py
+      - name: Middle of a closed universe, control with a changed layer coefficient
+        run: |
+          ./run_and_check.sh "RESULT interior control: h grows like sigma^(1/2), as it must" python3 interior.py control
       - name: Simulation in flat space against exact means
         run: |
           ./run_and_check.sh "RESULT scatter the exact means are reproduced" python3 scatter.py
